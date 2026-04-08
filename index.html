@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Business Tools</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Georgia", serif;
+            background:
+                radial-gradient(circle at top, rgba(170,120,120,0.08), transparent 32%),
+                linear-gradient(to bottom, #fcfbfc, #f7f3f5, #ffffff);
+            color: #2f2a2c;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: auto;
+            padding: 48px 24px 70px;
+        }
+
+        .hero {
+            text-align: center;
+            animation: fadeUp 1s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .logo img {
+            width: 170px;
+            filter: drop-shadow(0 10px 24px rgba(90,35,35,0.12));
+
+        }
+
+        logo {
+             margin-bottom: 6px;
+        }
+
+        h1 {
+            font-size: 40px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-top: 12px;
+            margin-bottom: 18px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6d6367;
+            max-width: 750px;
+            margin: 20px auto;
+            line-height: 1.8;
+            animation: fadeUp 1s ease forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .highlight {
+            color: #7a2e2e;
+            font-weight: bold;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(122,46,46,0.2), transparent);
+            margin: 40px 0;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 35px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            font-size: 26px;
+        }
+
+        .price {
+            color: #7a2e2e;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .button {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #b3535c, #6e2828);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(179, 83, 92, 0.25);
+        }
+
+        .button:hover {
+            transform: scale(1.05) translateY(-2px);
+            background: linear-gradient(135deg, #c45f68, #7a2f2f);
+            box-shadow: 0 8px 22px rgba(179, 83, 92, 0.45);
+        }
+
+        .pill {
+            margin-left: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .contact {
+            text-align: center;
+            margin-top: 120px;
+            animation: fadeUp 1s ease forwards;
+            animation-delay: 0.65s;
+            opacity: 0;
+            padding-bottom: 30px;
+        }
+
+        .contact-line {
+            width: 70px;
+            height: 2px;
+            background: linear-gradient(135deg, #b3535c, #6e2828);
+            margin: 0 auto 18px auto;
+            border-radius: 999px;
+            opacity: 0.7;
+        }
+
+        .contact-title {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #8a7a74;
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .contact-text {
+            max-width: 640px;
+            margin: 0 auto 14px auto;
+            font-size: 24px;
+            line-height: 1.6;
+            color: #2f2a2c;
+        }
+
+        .contact-subtext {
+            max-width: 700px;
+            margin: 0 auto 24px auto;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .contact-mail {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 22px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #f8f5f4, #ffffff);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.05);
+            color: #2f2a2c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .contact-mail:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 36px rgba(0,0,0,0.12);
+            color: #b3535c;
+        }
+
+        .mail-icon {
+            font-size: 15px;
+            color: #b3535c;
+        }
+
+        .contact-note {
+            margin-top: 16px;
+            font-size: 12px;
+            color: #8a8a8a;
+        }
+
+        .contact-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .contact-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #b3535c, #6e2828);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 10px 24px rgba(179, 83, 92, 0.22);
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-cta::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+            transform: skewX(-20deg);
+            transition: all 0.6s ease;
+        }
+
+        .contact-cta:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 36px rgba(179, 83, 92, 0.32);
+            color: white;
+        }
+
+        .contact-cta:hover::after {
+            left: 120%;
+        }
+
+        @keyframes fadeUp {
+            to { opacity:1; transform:translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reference {
+            margin-top: 90px;
+            text-align: center;
+            animation: fadeUp 1s ease forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+        
+        .reference-header h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .reference-header p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        .reference-card {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.92);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+            border: 1px solid rgba(0,0,0,0.04);
+            text-align: left;
+        }
+
+        .reference-badge {
+            display: inline-block;
+            margin-bottom: 16px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #b3535c, #6e2828);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .reference-card h3 {
+            margin: 0 0 14px 0;
+            font-size: 26px;
+        }
+
+        .reference-card p {
+            color: #444;
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+
+        .reference-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 24px;
+            margin-bottom: 24px;
+        }
+
+        .reference-image {
+            height: 360px;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+
+        .reference-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            cursor: zoom-in;
+        }
+
+        .reference-image:hover img {
+            transform: scale(1.03);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+        }
+
+        .reference-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .reference-focus {
+            font-weight: 600;
+            color: #b3535c;
+            font-size: 15px;
+        }
+
+        .reference-price {
+            font-weight: 700;
+            color: #222;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .reference-gallery {
+                grid-template-columns: 1fr;
+        }
+
+        .reference-meta {
+            flex-direction: column;
+            align-items: flex-start;
+    }
+}
+
+#lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    cursor: zoom-out;
+    animation: fadeInLightbox 0.22s ease;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    display: block;
+}
+
+.reference-image img {
+    cursor: zoom-in;
+}
+
+@keyframes fadeInLightbox {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.82);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+}
+
+.top-nav a {
+    text-decoration: none;
+    color: #3a3133;
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.top-nav a:hover {
+    color: #b3535c;
+}
+
+.top-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #b3535c, #6e2828);
+    transition: width 0.25s ease;
+    border-radius: 999px;
+}
+
+.top-nav a:hover::after {
+    width: 100%;
+}
+
+.top-nav a.active {
+    color: #b3535c;
+}
+
+.top-nav a.active::after {
+    width: 100%;
+}
+
+.top-nav.scrolled {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    backdrop-filter: blur(14px);
+}
+</style>
+</head>
+
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-inner">
+            <a href="#tools">Tools</a>
+            <a href="#referenz">Referenz</a>
+            <a href="#kontakt">Kontakt</a>
+        </div>
+    </nav>
+
+<div class="container">
+
+    <div class="hero">
+        <div class="logo">
+            <img src="logo-light.png">
+        </div>
+        <h1>Custom Business Tools</h1>
+    </div>
+
+    <p class="subtitle">
+        Ich entwickle individuelle Tools zur Automatisierung von Büro- und Recruiting-Prozessen.<br><br>
+        <span class="highlight">Individuelle Lösungen statt Standard-Software.</span>
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="cards-grid" id="tools">
+
+        <div class="card">
+            <h3>CV Studio</h3>
+            <p>Erstellt strukturierte Lebensläufe mit PDF-Export.</p>
+            <div class="price">ab 150 CHF</div>
+            <div class="note">Individuell anpassbar</div>
+            <a href="https://cv-studio-demo.onrender.com" class="button" target="_blank" rel="noopener noreferrer">
+                Demo ansehen
+            </a>
+            <p style="font-size: 12px; color: #999;">
+                Live Demo – sofort testen
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>ApplyFlow</h3>
+            <p>Generiert Bewerbungsschreiben automatisch.</p>
+            <div class="price">ab 120 CHF</div>
+            <div class="note">Anpassbare Texte</div>
+            <a href="https://applyflow-demo.onrender.com" class="button" target="_blank" rel="noopener noreferrer">
+                Demo ansehen
+            </a>
+            <p style="font-size: 12px; color: #999;">
+                Live Demo – sofort testen
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>JobPost Creator</h3>
+            <p>Erstellt professionelle Stellenanzeigen.</p>
+            <div class="price">ab 150 CHF</div>
+            <div class="note">Recruiting optimiert</div>
+            <a href="https://jobpost-creator-demo.onrender.com" class="button" target="_blank" rel="noopener noreferrer">
+                Demo ansehen
+            </a>
+            <p style="font-size: 12px; color: #999;">
+                Live Demo – sofort testen
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Meeting Notes</h3>
+            <p>Erstellt strukturierte Gesprächsnotizen.</p>
+            <div class="price">ab 100 CHF</div>
+            <div class="note">Ideal für Interviews</div>
+            <a href="https://meeting-notes-demo.onrender.com" class="button" target="_blank" rel="noopener noreferrer">
+                Demo ansehen
+            </a>
+            <p style="font-size: 12px; color: #999;">
+                Live Demo – sofort testen
+            </p>
+        </div>
+
+        <section class="reference reveal" id="referenz">
+            <div class="reference-header">
+            <h2>Referenz</h2>
+            <p>Individuelle Softwarelösung im Recruiting-Bereich</p>
+        </div>
+
+        <div class="reference-card reveal">
+            <div class="reference-badge">Kundenprojekt · in Entwicklung</div>
+
+            <h3>Custom CV Generator für Recruiting-Firma</h3>
+
+            <p>
+                Für eine Recruiting-Firma wird aktuell ein massgeschneiderter
+                Lebenslauf-Generator entwickelt, der strukturierte Dateneingabe
+                mit einem klar definierten, hochwertigen Layout verbindet.
+            </p>
+
+            <p>
+                Die Lösung unterstützt dabei, Kandidatenprofile schneller zu erfassen,
+                visuell konsistent aufzubereiten und den manuellen Aufwand im täglichen
+                Recruiting-Prozess deutlich zu reduzieren.
+            </p>
+
+            <p>
+                Geplant sind zusätzlich eine direkte Word-Ausgabe sowie eine
+                Datenbankfunktion zur Speicherung und Wiederverwendung von Profilen,
+                für einen noch effizienteren und nachhaltigeren Workflow.
+            </p>
+
+            <div class="reference-gallery">
+                <div class="reference-image">
+                    <img src="ref-cv-1.jpg" alt="Strukturierte Eingabemaske CV Generator" onclick="openLightbox(this.src)">
+                </div>
+
+                <div class="reference-image">
+                    <img src="ref-cv-2.jpg" alt="Detailansicht CV Generator Funktionen" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+
+            <div class="reference-meta">
+                <div class="reference-focus">
+                    Fokus: Effizienz · Struktur · professionelles Erscheinungsbild
+                </div>
+
+                <div class="reference-price">
+                    Projektumfang: ab ca. 900 – 1’500 CHF
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </div>
+
+    <div class="contact reveal" id="kontakt">
+        <div class="contact-line"></div>
+
+        <p class="contact-title">Kontakt</p>
+
+        <p class="contact-text">
+            Du möchtest eine individuelle Lösung für dein Unternehmen oder hast Fragen zu einem meiner Tools?
+            Ich freue mich über deine Anfrage.
+        </p>
+
+        <p class="contact-subtext">
+            Ob Recruiting, Büro oder strukturierte Arbeitsprozesse. Ich entwickle digitale Tools,
+            die zu deinem Ablauf passen.
+        </p>
+
+        <div class="contact-actions">
+            <a href="mailto:janine.imhof@outlook.com?subject=Anfrage%20Custom%20Business%20Tool" class="contact-cta">
+                Jetzt Anfrage senden
+            </a>
+
+            <a href="mailto:janine.imhof@outlook.com" class="contact-mail">
+                <span class="mail-icon">✉</span>
+                janine.imhof@outlook.com
+            </a>
+        </div>
+
+        <p class="contact-note">
+            Antwort in der Regel innerhalb von 24–48 Stunden.
+        </p>
+    </div>                                                                                      
+
+</div>
+<!-- Lightbox -->
+ <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" alt="Vergrösserte Vorschau">
+</div>
+
+<script>
+function openLightbox(src) {
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    lightboxImg.src = src;
+    lightbox.style.display = "flex";
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+    });
+</script>
+
+<script>
+const reveals = document.querySelectorAll(".reveal");
+const navLinks = document.querySelectorAll(".top-nav a");
+const sections = document.querySelectorAll("#tools, #referenz, #kontakt");
+
+function revealOnScroll() {
+    const windowHeight = window.innerHeight;
+
+    reveals.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 100) {
+            el.classList.add("active");
+    }
+    });
+}
+
+function updateActiveNav() {
+    let currentSection = "";
+
+    function updateNavStyle() {
+        const nav = document.querySelector(".top-nav");
+
+        if (window.scrollY > 20) {
+            nav.classList.add("scrolled");
+        } else {
+            nav.classList.remove("scrolled");
+    }
+}
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.offsetHeight;
+
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+            currentSection = section.getAttribute("id");
+    }
+    });
+
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + currentSection) {
+            link.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", () => {
+    revealOnScroll();
+    updateActiveNav();
+    updateNavStyle();
+});
+
+revealOnScroll();
+updateActiveNav();
+updateNavStyle();
+</script>
+</body>
+</html>
